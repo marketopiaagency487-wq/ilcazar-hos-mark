@@ -1,10 +1,10 @@
 "use client";
 import { useEffect } from "react";
 
-const PHONE_INTL = "+201055978559";
-const PHONE_DISPLAY = "0105 597 8559";
-const WA_URL = `https://wa.me/201055978559?text=${encodeURIComponent("مرحباً، لسه سجلت استمارة في بارك سايت الكازار وعايز أعرف التفاصيل")}`;
-const LOGO = "https://arro-consultancy.com/uploads/2026-06-08-143835-6a26a9bb6e8d2.png";
+const PHONE_INTL = "+201208825685";
+const PHONE_DISPLAY = "0120 882 5685";
+const WA_URL = `https://wa.me/201208825685?text=${encodeURIComponent("مرحباً، لسه سجلت استمارة في بارك سايت الكازار وعايز أعرف التفاصيل")}`;
+const LOGO = "/images/logo.png";
 
 export default function ThankYou() {
   useEffect(() => {

@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 /* ══════════════════════════════════════════
    CONFIG — غيّر الرقم والكود هنا فقط
 ════════════════════════════════════════════ */
-const PHONE        = "01055978559";
-const PHONE_DISPLAY = "0105 597 8559";
-const PHONE_INTL   = "+201055978559";
-const WA_NUMBER    = "201055978559";
-const WEB3_KEY     = "9f87073c-cdca-4e41-94ff-9156edbc42e8";
+const PHONE        = "01208825685";
+const PHONE_DISPLAY = "0120 882 5685";
+const PHONE_INTL   = "+201208825685";
+const WA_NUMBER    = "201208825685";
+const WEB3_KEY     = "b72bf3f4-c8a6-455e-8590-d68a50bef850";
 const WA_MSG       = "مرحباً، أريد الاستفسار عن مشروع بارك سايت العاصمة الإدارية من الكازار — Park Sight Ilcazar";
 const WA_URL       = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MSG)}`;
 
@@ -51,33 +51,38 @@ function trackLead(label = "form") {
   }
 }
 
-/* ── Image CDN ── */
-const CDN = "https://arro-consultancy.com/uploads/2026-06-08-143835-";
+/* ── Images (local: /public/images) ── */
 const IMGS = {
-  logo: CDN + "6a26a9bb6e8d2.png",
-  hero: CDN + "6a26a9bb83a8c.webp",
-  masterplan: CDN + "6a26a9bb93e80.webp",
-  unit2br: CDN + "6a26a9bb99131.webp",
-  unit3br: CDN + "6a26a9bb89865.webp",
-  penthouse: CDN + "6a26a9bb7ed03.webp",
-  townhouse: CDN + "6a26a9bb8ea90.webp",
-  waterfront: CDN + "6a26a9bb74b19.webp",
+  logo: "/images/logo.png",
+  hero: "/images/hero.webp",
+  masterplan: "/images/masterplan.webp",
+  location: "/images/location-map.webp",
+  parkFamily: "/images/park-family.webp",
+  buildings: "/images/buildings.webp",
+  walkway: "/images/walkway.webp",
+  lake: "/images/lake.webp",
 };
 
-type UT = "all" | "apt" | "penthouse" | "townhouse";
+type UT = "all" | "apt" | "townhouse";
+/* أسعار الطرح الثاني — بالمليون جنيه */
 const UNITS = [
-  { type: "apt" as UT, typeLabel: "شقة", name: "شقق غرفتين نوم", en: "2 Bedrooms Apartment", price: "4.2 مليون", area: "102–124 م²", specs: ["غرفتين نوم", "إطلالة خضراء", "مقدم 50 ألف"], img: IMGS.unit2br },
-  { type: "apt" as UT, typeLabel: "شقة", name: "شقق 3 غرف نوم", en: "3 Bedrooms Apartment", price: "4.8 مليون", area: "137–146 م²", specs: ["3 غرف نوم", "4 شقق بالدور", "خصوصية عالية"], img: IMGS.unit3br },
-  { type: "penthouse" as UT, typeLabel: "بنتهاوس", name: "وحدات البنتهاوس", en: "Penthouse Units", price: "اتصل للسعر", area: "حتى 185 م²", specs: ["فيو بانورامي", "إطلالة 22 فدان", "خصوصية تامة"], img: IMGS.penthouse },
-  { type: "townhouse" as UT, typeLabel: "تاون هاوس", name: "فيلات التاون هاوس", en: "Townhouse Villas", price: "12.7 مليون", area: "تبدأ من 170 م²", specs: ["حديقة خاصة", "مقدم EOI 100 ألف", "حياة هادئة"], img: IMGS.townhouse },
+  { type: "apt" as UT, typeLabel: "شقة", name: "شقق غرفتين نوم", en: "2 Bedrooms Apartment", price: "4.4 مليون", priceNote: "على ٦ سنين · 5.3 مليون على ١٠ سنين", area: "102–124 م²", specs: ["غرفتين نوم", "Park View", "جدية حجز 50 ألف"], img: IMGS.buildings },
+  { type: "apt" as UT, typeLabel: "شقة", name: "شقق 3 غرف نوم", en: "3 Bedrooms Apartment", price: "5.8 مليون", priceNote: "على ٦ سنين · 6.9 مليون على ١٠ سنين", area: "137–146 م²", specs: ["3 غرف نوم", "Park View", "جدية حجز 50 ألف"], img: IMGS.walkway },
+  { type: "townhouse" as UT, typeLabel: "تاون هاوس", name: "تاون هاوس", en: "Townhouses", price: "اتصل لمعرفة السعر", priceNote: "", area: "تبدأ من 170 م²", specs: ["حديقة خاصة", "Park View", "جدية حجز 100 ألف"], img: IMGS.lake },
+];
+
+const PRICES = [
+  { plan: "١٠ سنين", disc: "السعر الأساسي", br2: "5.3", br3: "6.9" },
+  { plan: "٨ سنين", disc: "خصم 8.25%", br2: "4.8", br3: "6.3" },
+  { plan: "٦ سنين", disc: "خصم 16%", br2: "4.4", br3: "5.8" },
 ];
 
 const FAQS = [
-  { q: "أين يقع بارك سايت الكازار — Park Sight Ilcazar؟", a: "بارك سايت العاصمة الإدارية يقع في الحي السكني R4، بإطلالة مباشرة على النهر الأخضر. موقع استراتيجي في قلب العاصمة الجديدة من الكازار للتطوير العقاري." },
-  { q: "ما أنواع وحدات بارك سايت الكازار المتاحة؟", a: "Park Sight Ilcazar يتضمن شقق (غرفتين و٣ غرف)، بنتهاوس بانورامي، وتاون هاوس بحدائق خاصة. جميع الوحدات بتصميمات MIMAR Architects." },
-  { q: "كم المقدم في بارك سايت — Park Sight؟", a: "مقدم ١٠٪ مع تقسيط مريح حتى ١٠ سنوات. جدية حجز الشقق ٥٠ ألف جنيه والتاون هاوس ١٠٠ ألف جنيه — وكلها مستردة بالكامل." },
-  { q: "ما مساحة مشروع بارك سايت العاصمة من الكازار؟", a: "١٤٠ فدان إجمالي، منها ٤٠+ فدان مساحات خضراء، وحديقة مركزية ٢٢ فدان. المرحلة الأولى مباني G+3 وG+6 بكثافة منخفضة." },
-  { q: "متى التسليم في Park Sight الكازار؟", a: "تسليم خلال ٤ سنوات بمتوسط سعر للمتر أقل من ٥٠,٠٠٠ جنيه. بارك سايت الكازار هو أول مشروع للكازار في قلب العاصمة الإدارية." },
+  { q: "أين يقع بارك سايت الكازار — Park Sight Ilcazar؟", a: "بارك سايت في منطقة R4 بالعاصمة الإدارية الجديدة، بجوار مشروعات بالم هيلز ولافيستا وسيتي إيدج. على بعد ٧ دقايق من محور محمد بن زايد، و٩ دقايق من الطريق الدائري الأوسطي، و٥ دقايق من مسجد الفتاح العليم." },
+  { q: "ما أنواع وحدات بارك سايت الكازار المتاحة؟", a: "شقق غرفتين نوم (102–124 م²)، شقق 3 غرف نوم (137–146 م²)، وتاون هاوس تبدأ من 170 م². كل الوحدات بإطلالة مباشرة على الحدائق (Park View)." },
+  { q: "كام أسعار بارك سايت في الطرح الثاني؟", a: "على ١٠ سنين: الغرفتين من 5.3 مليون والـ 3 غرف من 6.9 مليون. على ٨ سنين بخصم 8.25%: 4.8 و6.3 مليون. على ٦ سنين بخصم 16%: 4.4 و5.8 مليون." },
+  { q: "كام جدية الحجز (EOI) في Park Sight؟", a: "50,000 جنيه للشقق و100,000 جنيه للتاون هاوس (الفيلات)، والمبلغ مسترد بالكامل." },
+  { q: "إيه اللي يميز بارك سايت الكازار؟", a: "نسبة المباني لا تتجاوز 13% من مساحة المشروع، وكل الوحدات Park View، مع بارك مركزية بمساحة 40 فدان، مسارات جري ودراجات، كلوب هاوس، ومنطقة تجارية — والماستر بلان من تصميم Mimar." },
 ];
 
 const NAV = [["#about","عن المشروع"],["#units","الوحدات"],["#payment","السداد"],["#gallery","المعرض"],["#amenities","المرافق"],["#contact","احجز الآن"]];
@@ -172,8 +177,7 @@ export default function Home() {
       <header className={`hd ${scrolled ? "scr" : ""}`}>
         <div className="hd-in">
           <a className="hd-logo" href="#hero">
-            <img src={IMGS.logo} alt="الكازار Park Sight" />
-            <div><div className="hd-logo-t">PARK SIGHT</div><div className="hd-logo-s">Il Cazar · الكازار</div></div>
+            <img src={IMGS.logo} alt="Park Sight by IL CAZAR — بارك سايت الكازار" />
           </a>
           <nav className="hd-nav">
             {NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
@@ -203,21 +207,21 @@ export default function Home() {
           <div className="hero-ov" />
         </div>
         <div className="hero-ct">
-          <span className="hero-tag">🌿 إطلاق بارك سايت — Park Sight · الكازار · R4</span>
+          <span className="hero-tag">🌿 الطرح الثاني — Park Sight · الكازار · R4</span>
           <h1 className="hero-h">
             بارك سايت <em>العاصمة</em>
             <br />Park Sight <em>Il Cazar</em>
           </h1>
           <p className="hero-p">
-            بارك سايت الكازار — أول مشروع سكني من الكازار في قلب الحي R4 بالعاصمة الإدارية الجديدة.
-            ١٤٠ فدان بإطلالة مباشرة على النهر الأخضر، ٤٠+ فدان خضرة، وتصميمات MIMAR Architects.
+            أحدث مشروعات الكازار في منطقة R4 بالعاصمة الإدارية الجديدة، بجوار بالم هيلز ولافيستا وسيتي إيدج.
+            كل الوحدات بإطلالة مباشرة على الحدائق، ونسبة مباني لا تتجاوز 13% من مساحة المشروع.
           </p>
           <p className="hero-kw">بارك سايت العاصمة · بارك سايت الكازار · Park Sight · Ilcazar New Capital</p>
           <div className="hero-stats">
-            <div className="hero-stat"><div className="hero-stat-v">١٤٠ فدان</div><div className="hero-stat-l">مساحة المشروع</div></div>
-            <div className="hero-stat"><div className="hero-stat-v">١٠٪ مقدم</div><div className="hero-stat-l">سداد مرن</div></div>
-            <div className="hero-stat"><div className="hero-stat-v">١٠ سنوات</div><div className="hero-stat-l">تقسيط مريح</div></div>
-            <div className="hero-stat"><div className="hero-stat-v">٤ سنوات</div><div className="hero-stat-l">موعد التسليم</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">4.4 مليون</div><div className="hero-stat-l">أسعار تبدأ من</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">١٠ سنين</div><div className="hero-stat-l">تقسيط حتى</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">13%</div><div className="hero-stat-l">نسبة المباني فقط</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">50 ألف</div><div className="hero-stat-l">جدية حجز مستردة</div></div>
           </div>
           <div className="hero-btns">
             <a className="b-gold" href="#contact">سجل اهتمامك الآن</a>
@@ -230,12 +234,12 @@ export default function Home() {
       {/* ── TRUST BAR ── */}
       <div className="trust-band">
         <div className="trust-in">
-          <div className="trust-item"><strong>١٤٠</strong> فدان</div>
-          <div className="trust-item"><strong>٢٢</strong> فدان حديقة مركزية</div>
-          <div className="trust-item"><strong>٤٠+</strong> فدان خضرة</div>
-          <div className="trust-item"><strong>١٠٪</strong> مقدم</div>
-          <div className="trust-item"><strong>٤</strong> سنوات تسليم</div>
-          <div className="trust-item"><strong>R4</strong> الحي السكني</div>
+          <div className="trust-item"><strong>R4</strong> العاصمة الإدارية</div>
+          <div className="trust-item"><strong>40</strong> فدان بارك مركزية</div>
+          <div className="trust-item"><strong>13%</strong> نسبة مباني</div>
+          <div className="trust-item"><strong>100%</strong> وحدات Park View</div>
+          <div className="trust-item"><strong>16%</strong> خصم على ٦ سنين</div>
+          <div className="trust-item"><strong>EOI</strong> مستردة بالكامل</div>
         </div>
       </div>
 
@@ -245,9 +249,9 @@ export default function Home() {
           <span className="sec-tag">بارك سايت الكازار · Park Sight Ilcazar</span>
           <h2 className="sec-h" style={{ textAlign: "center" }}>حياة تتنفس طبيعة في <em>بارك سايت</em></h2>
           <p className="sec-p c">
-            بارك سايت العاصمة الإدارية من الكازار — Park Sight New Capital by Ilcazar — وجهة سكنية فريدة
-            في الحي R4 بإطلالة مباشرة على النهر الأخضر. بارك سايت الكازار يجمع التخطيط العمراني الذكي
-            مع جمال الطبيعة في ١٤٠ فدان متكاملة.
+            بارك سايت — Park Sight by IL CAZAR — أحدث مشروعات الكازار في منطقة R4 بالعاصمة الإدارية الجديدة،
+            بموقع مميز بجوار مشروعات بالم هيلز ولافيستا وسيتي إيدج، في واحدة من أفضل مناطق العاصمة اللي بدأت تشهد
+            معدلات سكن وتشغيل متزايدة. المشروع متخطط حوالين محور أخضر واحد متصل، وكل الوحدات بتطل مباشرة على الحدائق.
           </p>
         </div>
         <div className="about-grid fin">
@@ -256,10 +260,10 @@ export default function Home() {
           </div>
           <div className="about-pts">
             {[
-              { i: "🌿", t: "٤٠+ فدان مساحات خضراء", d: "حديقة مركزية ٢٢ فدان ومسارات مظللة للركض والدراجات في بارك سايت" },
-              { i: "🔒", t: "٥ مناطق سكنية ببوابات مزدوجة", d: "خصوصية وأمان تام — ٤ شقق فقط بالدور في بارك سايت الكازار" },
-              { i: "🅿️", t: "مواقف تحت الأرض بالكامل", d: "Park Sight توفر مواقف أرضية تغطي مساحة المشروع بالكامل" },
-              { i: "🏛️", t: "تصميم MIMAR Architects", d: "بارك سايت العاصمة — تصميمات معمارية راقية على مستوى عالمي" },
+              { i: "🌳", t: "كل الوحدات Park View", d: "إطلالة مباشرة على الحدائق والمساحات الخضراء لكل وحدة في المشروع" },
+              { i: "🏡", t: "نسبة مباني لا تتجاوز 13%", d: "أكبر قدر من الخصوصية والمساحات المفتوحة في بارك سايت الكازار" },
+              { i: "🌿", t: "بارك مركزية 40 فدان", d: "مسارات للجري والدراجات، مناطق أطفال، مطاعم وكافيهات داخل لاندسكيب متصل" },
+              { i: "🏛️", t: "ماستر بلان من Mimar", d: "تخطيط متكامل بين السكن والخدمات والطبيعة في مجتمع واحد" },
             ].map((x, i) => (
               <div key={i} className="about-pt">
                 <div className="about-pt-i">{x.i}</div>
@@ -270,9 +274,9 @@ export default function Home() {
         </div>
         <div className="about-stats fin">
           {[
-            { v: "140", u: "فدان", l: "مساحة بارك سايت الكازار" },
-            { v: "22", u: "فدان", l: "الحديقة المركزية" },
-            { v: "<50K", u: "جنيه/م²", l: "متوسط السعر" },
+            { v: "40", u: "فدان", l: "البارك المركزية" },
+            { v: "13", u: "%", l: "نسبة المباني" },
+            { v: "10", u: "مشروعات", l: "لاند بانك الكازار" },
           ].map((s, i) => (
             <div key={i} className="about-stat">
               <div className="about-stat-v">{s.v}<span> {s.u}</span></div>
@@ -285,7 +289,7 @@ export default function Home() {
       {/* ── MID CTA ── */}
       <div className="midcta">
         <h3>احجز وحدتك في بارك سايت — Park Sight الكازار</h3>
-        <p>مقدم ١٠٪ فقط — تقسيط حتى ١٠ سنوات — تسليم ٤ سنوات</p>
+        <p>تقسيط حتى ١٠ سنين — خصم لحد 16% — جدية حجز مستردة بالكامل</p>
         <div className="midcta-btns">
           <a className="b-gold" href="#contact">سجل اهتمامك الآن</a>
           <a className="b-wa" href={WA_URL} target="_blank" rel="noopener" onClick={() => trackWA("midcta")}>💬 واتساب</a>
@@ -300,11 +304,11 @@ export default function Home() {
           تصميمات عصرية في <em>بارك سايت الكازار</em>
         </h2>
         <p className="sec-p c">
-          شقق وتاون هاوس وبنتهاوس بإطلالات خضراء ساحرة في Park Sight Ilcazar العاصمة الإدارية
+          شقق وتاون هاوس بإطلالة مباشرة على الحدائق في Park Sight Ilcazar العاصمة الإدارية
         </p>
         {/* Filters */}
         <div style={{ display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap", margin: "20px 0" }}>
-          {([["all","الكل"],["apt","شقق"],["penthouse","بنتهاوس"],["townhouse","تاون هاوس"]] as [UT,string][]).map(([k,l]) => (
+          {([["all","الكل"],["apt","شقق"],["townhouse","تاون هاوس"]] as [UT,string][]).map(([k,l]) => (
             <button key={k} onClick={() => setUFilter(k)}
               style={{ padding: "7px 18px", borderRadius: "50px", border: `2px solid ${uFilter===k?"var(--color-forest)":"rgba(27,77,53,.1)"}`, background: uFilter===k?"var(--color-forest)":"transparent", color: uFilter===k?"#fff":"var(--color-dark)", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "var(--font-body)", transition: ".2s" }}>
               {l}
@@ -320,6 +324,7 @@ export default function Home() {
                 <div className="u-name">{u.name}</div>
                 <div style={{ fontSize: 10, color: "var(--color-muted)", marginBottom: 3 }}>يبدأ من</div>
                 <div className="u-price">{u.price}</div>
+                {u.priceNote && <div style={{ fontSize: 10, color: "var(--color-muted)", marginBottom: 6 }}>{u.priceNote}</div>}
                 <div style={{ fontSize: 10, color: "var(--color-forest)", marginBottom: 8 }}>📐 {u.area}</div>
                 <div className="u-specs">
                   {u.specs.map((s, j) => <span key={j} className="u-spec">{s}</span>)}
@@ -342,14 +347,27 @@ export default function Home() {
         <h2 className="sec-h" style={{ textAlign: "center" }}>سداد مرن في <em>بارك سايت</em></h2>
         <div className="pay-grid" style={{ textAlign: "right" }}>
           <div className="pay-c">
-            <h3>نظام التقسيط</h3>
-            <ul className="pay-list">
-              <li>١٠٪ مقدم مرن</li>
-              <li>تقسيط مريح حتى ١٠ سنوات</li>
-              <li>تسليم خلال ٤ سنوات</li>
-              <li>متوسط سعر المتر أقل من ٥٠,٠٠٠ جنيه</li>
-              <li>مباني G+3 وG+6 منخفضة الكثافة</li>
-            </ul>
+            <h3>أسعار الطرح الثاني (تبدأ من)</h3>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, textAlign: "center" }}>
+                <thead>
+                  <tr style={{ background: "var(--color-forest)", color: "#fff" }}>
+                    <th style={{ padding: "9px 6px" }}>نظام السداد</th>
+                    <th style={{ padding: "9px 6px" }}>غرفتين</th>
+                    <th style={{ padding: "9px 6px" }}>3 غرف</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PRICES.map((r, i) => (
+                    <tr key={i} style={{ borderBottom: "1px solid rgba(27,77,53,.1)" }}>
+                      <td style={{ padding: "10px 6px" }}><strong>{r.plan}</strong><div style={{ fontSize: 10, color: "var(--color-gold)" }}>{r.disc}</div></td>
+                      <td style={{ padding: "10px 6px", fontWeight: 700 }}>{r.br2} مليون</td>
+                      <td style={{ padding: "10px 6px", fontWeight: 700 }}>{r.br3} مليون</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <div style={{ marginTop: 16 }}>
               <a className="b-green" href={WA_URL} target="_blank" rel="noopener"
                 style={{ width: "100%", justifyContent: "center" }} onClick={() => trackWA("payment")}>
@@ -359,7 +377,7 @@ export default function Home() {
           </div>
           <div className="pay-c">
             <h3>جدية الحجز EOI</h3>
-            {[["شقق (غرفتين و٣ غرف)","50,000 جنيه"],["تاون هاوس","100,000 جنيه"],["بنتهاوس","حسب الوحدة"]].map(([t,v],i) => (
+            {[["الشقق","50,000 جنيه"],["التاون هاوس (فيلا)","100,000 جنيه"]].map(([t,v],i) => (
               <div key={i} className="eoi-r"><span className="eoi-t">{t}</span><span className="eoi-v">{v}</span></div>
             ))}
             <p style={{ fontSize: 11, color: "var(--color-muted)", marginTop: 14, lineHeight: 1.6 }}>
@@ -377,28 +395,28 @@ export default function Home() {
         </h2>
         <div className="gal-grid">
           <div className="gal-it big">
-            <img src={IMGS.hero} alt="بارك سايت العاصمة الإدارية من الكازار — Park Sight Main View" />
-            <div className="gal-cap">بارك سايت الكازار — الإطلالة الرئيسية</div>
+            <img src={IMGS.hero} alt="بارك سايت العاصمة الإدارية من الكازار — Park Sight Central Park" />
+            <div className="gal-cap">البارك المركزية — Park Sight</div>
           </div>
           <div className="gal-it">
             <img src={IMGS.masterplan} alt="ماستر بلان بارك سايت — Park Sight Master Plan" />
             <div className="gal-cap">ماستر بلان Park Sight</div>
           </div>
           <div className="gal-it">
-            <img src={IMGS.waterfront} alt="النهر الأخضر بارك سايت Ilcazar" />
-            <div className="gal-cap">إطلالة النهر الأخضر</div>
+            <img src={IMGS.lake} alt="البحيرة ومسارات الجري في بارك سايت" />
+            <div className="gal-cap">البحيرة ومسارات الجري</div>
           </div>
           <div className="gal-it">
-            <img src={IMGS.unit2br} alt="شقق بارك سايت الكازار غرفتين" />
-            <div className="gal-cap">شقق Park Sight — غرفتين</div>
+            <img src={IMGS.buildings} alt="عمارات بارك سايت الكازار" />
+            <div className="gal-cap">شقق Park Sight</div>
           </div>
           <div className="gal-it">
-            <img src={IMGS.penthouse} alt="بنتهاوس بارك سايت Park Sight Penthouse" />
-            <div className="gal-cap">بنتهاوس بارك سايت</div>
+            <img src={IMGS.parkFamily} alt="مساحات خضراء بارك سايت Park Sight" />
+            <div className="gal-cap">حياة في قلب الحدائق</div>
           </div>
           <div className="gal-it">
-            <img src={IMGS.townhouse} alt="تاون هاوس بارك سايت Ilcazar Townhouse" />
-            <div className="gal-cap">تاون هاوس Park Sight</div>
+            <img src={IMGS.walkway} alt="ممشى بارك سايت Ilcazar" />
+            <div className="gal-cap">ممشى الحدائق</div>
           </div>
         </div>
       </div></section>
@@ -411,12 +429,12 @@ export default function Home() {
         </h2>
         <div className="am-grid">
           {[
-            { i: "🌳", n: "٤٠+ فدان خضرة" }, { i: "🌸", n: "حديقة مركزية ٢٢ فدان" },
-            { i: "🏊", n: "كلوب هاوس" }, { i: "🏟️", n: "أرينا خارجية" },
-            { i: "🚴", n: "مسارات الدراجات" }, { i: "🏃", n: "مسارات الركض" },
-            { i: "🅿️", n: "مواقف أرضية" }, { i: "🔒", n: "بوابات مزدوجة" },
-            { i: "🌊", n: "إطلالة النهر الأخضر" }, { i: "🏙️", n: "حي R4" },
-            { i: "📐", n: "تصميم MIMAR" }, { i: "⚡", n: "بنية تحتية ذكية" },
+            { i: "🌳", n: "سنترال بارك" }, { i: "🏃", n: "مسارات للجري" },
+            { i: "🚴", n: "مسارات للدراجات" }, { i: "🧒", n: "مناطق للأطفال" },
+            { i: "🏊", n: "كلوب هاوس" }, { i: "☕", n: "مطاعم وكافيهات" },
+            { i: "🛍️", n: "منطقة تجارية" }, { i: "🅿️", n: "جراجات تحت الأرض" },
+            { i: "🔒", n: "أمن 24 ساعة" }, { i: "🌿", n: "كل الوحدات Park View" },
+            { i: "🏡", n: "13% نسبة مباني" }, { i: "📐", n: "ماستر بلان Mimar" },
           ].map((x, i) => (
             <div key={i} className="am-c"><div className="am-c-i">{x.i}</div><div className="am-c-n">{x.n}</div></div>
           ))}
@@ -431,14 +449,14 @@ export default function Home() {
         </h2>
         <div className="loc-grid" style={{ textAlign: "right" }}>
           <div className="loc-img">
-            <img src={IMGS.masterplan} alt="موقع بارك سايت العاصمة الإدارية على الخريطة — Park Sight Location" />
+            <img src={IMGS.location} alt="موقع بارك سايت العاصمة الإدارية على الخريطة — Park Sight Location" />
           </div>
           <div className="loc-facts">
             {[
-              { t: "الحي السكني R4", d: "قلب العاصمة الإدارية الجديدة — موقع استراتيجي متميز" },
-              { t: "إطلالة النهر الأخضر", d: "بارك سايت الكازار بإطلالة مباشرة على النهر الأخضر" },
-              { t: "الكازار — Il Cazar", d: "Park Sight هو أول مشروع للكازار في العاصمة الإدارية" },
-              { t: "تسليم ٤ سنوات", d: "مباني G+3 وG+6 — ٤ شقق فقط بالدور لأقصى خصوصية" },
+              { t: "منطقة R4 — العاصمة الإدارية", d: "بجوار مشروعات بالم هيلز ولافيستا وسيتي إيدج" },
+              { t: "المحاور الرئيسية", d: "محور محمد بن زايد ٧ دقايق · الدائري الأوسطي ٩ دقايق · طريق السويس ٢٠ دقيقة · الدائري ٢٥ دقيقة" },
+              { t: "أهم المعالم", d: "مسجد الفتاح العليم ٥ دقايق · الجامعة الألمانية GIU ٦ دقايق · النادي الأهلي ١٢ دقيقة · الجامعة الأمريكية ٢٠ دقيقة" },
+              { t: "الكازار — IL CAZAR", d: "لاند بانك من ١٠ مشروعات في القاهرة الجديدة ومصر الجديدة وغرب القاهرة ورأس الحكمة والعاصمة" },
             ].map((x, i) => (
               <div key={i} className="loc-f"><h4>{x.t}</h4><p>{x.d}</p></div>
             ))}
@@ -507,7 +525,6 @@ export default function Home() {
                     <option value="غير محدد">اختر نوع الوحدة</option>
                     <option value="شقة غرفتين">شقة — غرفتين نوم</option>
                     <option value="شقة 3 غرف">شقة — 3 غرف نوم</option>
-                    <option value="بنتهاوس">بنتهاوس</option>
                     <option value="تاون هاوس">تاون هاوس</option>
                   </select>
                 </div>
@@ -545,7 +562,7 @@ export default function Home() {
           <div className="ft-brand">
             <img src={IMGS.logo} alt="الكازار Il Cazar Park Sight" />
             <p>
-              بارك سايت الكازار — Park Sight Ilcazar، مجتمع سكني على ١٤٠ فدان في الحي R4 بالعاصمة الإدارية الجديدة.
+              بارك سايت الكازار — Park Sight Ilcazar، مجتمع سكني متكامل في منطقة R4 بالعاصمة الإدارية الجديدة.
               بارك سايت العاصمة — أسعار استرشادية.
             </p>
           </div>
@@ -584,7 +601,7 @@ export default function Home() {
         </p>
         <ul className="p-perks">
           <li>أولوية اختيار الوحدة والموقع في بارك سايت</li>
-          <li>١٠٪ مقدم فقط — تبدأ من ٤.٢ مليون</li>
+          <li>أسعار تبدأ من 4.4 مليون — تقسيط حتى ١٠ سنين</li>
           <li>فريق بارك سايت الكازار يرد في دقايق</li>
         </ul>
         {popupStatus === "sent" ? (
@@ -605,7 +622,6 @@ export default function Home() {
               <select name="unit_type">
                 <option value="غير محدد">اختر</option>
                 <option value="شقة">شقة</option>
-                <option value="بنتهاوس">بنتهاوس</option>
                 <option value="تاون هاوس">تاون هاوس</option>
               </select>
             </div>
