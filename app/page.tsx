@@ -9,12 +9,15 @@ const PHONE        = "01055978559";
 const PHONE_DISPLAY = "0105 597 8559";
 const PHONE_INTL   = "+201055978559";
 const WA_NUMBER    = "201055978559";
-const WEB3_KEY     = "b72bf3f4-c8a6-455e-8590-d68a50bef850";
-const WA_MSG       = "مرحباً، أريد الاستفسار عن مشروع سي نورث رأس الحكمة من الكازار — C North Il Cazar";
+const WEB3_KEY     = "9f87073c-cdca-4e41-94ff-9156edbc42e8";
+const WA_MSG       = "مرحباً، أريد الاستفسار عن مشروع بارك سايت العاصمة الإدارية من الكازار — Park Sight Ilcazar";
 const WA_URL       = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MSG)}`;
 
 /* ══════════════════════════════════════════
-   TRACKING — Google Ads Conversions
+   TRACKING — أضف كودك هنا
+   gtag للمكالمات: trackCall()
+   gtag للواتساب: trackWA()
+   gtag للفورم: trackLead()
 ════════════════════════════════════════════ */
 function trackCall(label = "call") {
   if (typeof window === "undefined") return;
@@ -22,7 +25,9 @@ function trackCall(label = "call") {
   if (w.gtag) {
     w.gtag("event", "conversion", {
       send_to: "AW-17039137293/vaynCLSHj70cEI208rw_",
-      value: 1.0, currency: "USD", event_callback: () => {},
+      value: 1.0,
+      currency: "USD",
+      event_callback: () => {},
     });
   }
 }
@@ -32,7 +37,9 @@ function trackWA(label = "whatsapp") {
   if (w.gtag) {
     w.gtag("event", "conversion", {
       send_to: "AW-17039137293/2wO6CLGHj70cEI208rw_",
-      value: 1.0, currency: "USD", event_callback: () => {},
+      value: 1.0,
+      currency: "USD",
+      event_callback: () => {},
     });
   }
 }
@@ -44,40 +51,36 @@ function trackLead(label = "form") {
   }
 }
 
-/* ── C North Images (from EOI Kit PDF) ── */
-const HERO_IMG = "/images/hero.jpg";
-const VILLA_IMG = "/images/villa-1.jpg";
-const VILLA2_IMG = "/images/villa-2.jpg";
-const VILLA3_IMG = "/images/villa-3.jpg";
-const TOWN_IMG = "/images/townhouse-1.jpg";
-const TOWN2_IMG = "/images/townhouse-2.jpg";
-const LAGOON_IMG = "/images/lagoon-homes.jpg";
-const QVILLA_IMG = "/images/villa-3.jpg";
-const MASTERPLAN_IMG = "/images/masterplan.jpg";
-const AMENITIES_IMG = "/images/amenities-map.jpg";
-const PROMENADE_IMG = "/images/promenade.jpg";
-const LAGOON_LIFE_IMG = "/images/lagoon-life.jpg";
-const LOCATION_IMG = "/images/location-map.jpg";
-const MIMAR_IMG = "/images/mimar.jpg";
+/* ── Image CDN ── */
+const CDN = "https://arro-consultancy.com/uploads/2026-06-08-143835-";
+const IMGS = {
+  logo: CDN + "6a26a9bb6e8d2.png",
+  hero: CDN + "6a26a9bb83a8c.webp",
+  masterplan: CDN + "6a26a9bb93e80.webp",
+  unit2br: CDN + "6a26a9bb99131.webp",
+  unit3br: CDN + "6a26a9bb89865.webp",
+  penthouse: CDN + "6a26a9bb7ed03.webp",
+  townhouse: CDN + "6a26a9bb8ea90.webp",
+  waterfront: CDN + "6a26a9bb74b19.webp",
+};
 
-type UT = "all" | "villa" | "townhouse" | "qvilla" | "lagoon";
+type UT = "all" | "apt" | "penthouse" | "townhouse";
 const UNITS = [
-  { type: "villa" as UT, typeLabel: "فيلا مستقلة", name: "Standalone Villa", en: "Standalone Villa D", price: "٢٨ مليون", area: "تبدأ من ١٨٠ م²", specs: ["٤ غرف نوم", "حمام سباحة خاص", "EOI ٢٠٠ ألف"], img: VILLA_IMG },
-  { type: "townhouse" as UT, typeLabel: "تاون هاوس", name: "Town House", en: "Townhouse", price: "٢٢ مليون", area: "تبدأ من ١٦٥ م²", specs: ["٣ غرف نوم", "إطلالة لاجون", "EOI ١٥٠ ألف"], img: TOWN_IMG },
-  { type: "qvilla" as UT, typeLabel: "كيو فيلا", name: "Q Villa", en: "Q Villa", price: "١٨ مليون", area: "تبدأ من ١٥٥ م²", specs: ["٣ غرف نوم", "حديقة خاصة", "EOI ١٥٠ ألف"], img: QVILLA_IMG },
-  { type: "lagoon" as UT, typeLabel: "لاجون هومز", name: "Lagoon Homes — ٣ غرف", en: "Lagoon Homes 3BR", price: "١٠.٥ مليون", area: "تبدأ من ١٢٠ م²", specs: ["٣ غرف نوم", "إطلالة لاجون", "EOI ١٠٠ ألف"], img: LAGOON_IMG },
-  { type: "lagoon" as UT, typeLabel: "لاجون هومز", name: "Lagoon Homes — غرفتين", en: "Lagoon Homes 2BR", price: "٨.٥ مليون", area: "تبدأ من ٩٥ م²", specs: ["غرفتين نوم", "حديقة خاصة", "EOI ١٠٠ ألف"], img: LAGOON_IMG },
+  { type: "apt" as UT, typeLabel: "شقة", name: "شقق غرفتين نوم", en: "2 Bedrooms Apartment", price: "4.2 مليون", area: "102–124 م²", specs: ["غرفتين نوم", "إطلالة خضراء", "مقدم 50 ألف"], img: IMGS.unit2br },
+  { type: "apt" as UT, typeLabel: "شقة", name: "شقق 3 غرف نوم", en: "3 Bedrooms Apartment", price: "4.8 مليون", area: "137–146 م²", specs: ["3 غرف نوم", "4 شقق بالدور", "خصوصية عالية"], img: IMGS.unit3br },
+  { type: "penthouse" as UT, typeLabel: "بنتهاوس", name: "وحدات البنتهاوس", en: "Penthouse Units", price: "اتصل للسعر", area: "حتى 185 م²", specs: ["فيو بانورامي", "إطلالة 22 فدان", "خصوصية تامة"], img: IMGS.penthouse },
+  { type: "townhouse" as UT, typeLabel: "تاون هاوس", name: "فيلات التاون هاوس", en: "Townhouse Villas", price: "12.7 مليون", area: "تبدأ من 170 م²", specs: ["حديقة خاصة", "مقدم EOI 100 ألف", "حياة هادئة"], img: IMGS.townhouse },
 ];
 
 const FAQS = [
-  { q: "أين يقع مشروع C North من الكازار؟", a: "سي نورث C North يقع في رأس الحكمة بالساحل الشمالي عند الكيلو ١٨٨ طريق إسكندرية — مرسى مطروح. موقع مميز بجوار مشاريع Soul Emaar وLVLS Mountain View وKatameya Coast." },
-  { q: "ما أنواع الوحدات المتاحة في C North؟", a: "سي نورث يضم فيلات مستقلة (Standalone) وتاون هاوس وQ Villa ولاجون هومز (شقق). المشروع ٦٠٪ فيلات و٨٠٪ من الوحدات بإطلالة بحر." },
-  { q: "ما نظام السداد في سي نورث C North؟", a: "مقدم ٢.٥٪ فقط وتقسيط حتى ١٠ سنوات. أقساط شهرية تبدأ من ٤٢,٥٠٠ جنيه للشاليهات و٩٠,٠٠٠ جنيه للفيلات." },
-  { q: "ما مساحة مشروع C North رأس الحكمة؟", a: "C North على مساحة ١١٤ فدان بنسبة بناء ١٤٪ فقط. شاطئ ٤٠٠ متر، بروميناد ٧٠٠ متر، ولاجونز ١٨ فدان." },
-  { q: "من المطور العقاري والمخطط لمشروع C North؟", a: "C North من تطوير الكازار Il Cazar والتخطيط العمراني من MIMAR Architecture & Engineering — شركة دولية تأسست عام ١٩٩٧ وتعمل في الإمارات وقطر والسعودية ومصر." },
+  { q: "أين يقع بارك سايت الكازار — Park Sight Ilcazar؟", a: "بارك سايت العاصمة الإدارية يقع في الحي السكني R4، بإطلالة مباشرة على النهر الأخضر. موقع استراتيجي في قلب العاصمة الجديدة من الكازار للتطوير العقاري." },
+  { q: "ما أنواع وحدات بارك سايت الكازار المتاحة؟", a: "Park Sight Ilcazar يتضمن شقق (غرفتين و٣ غرف)، بنتهاوس بانورامي، وتاون هاوس بحدائق خاصة. جميع الوحدات بتصميمات MIMAR Architects." },
+  { q: "كم المقدم في بارك سايت — Park Sight؟", a: "مقدم ١٠٪ مع تقسيط مريح حتى ١٠ سنوات. جدية حجز الشقق ٥٠ ألف جنيه والتاون هاوس ١٠٠ ألف جنيه — وكلها مستردة بالكامل." },
+  { q: "ما مساحة مشروع بارك سايت العاصمة من الكازار؟", a: "١٤٠ فدان إجمالي، منها ٤٠+ فدان مساحات خضراء، وحديقة مركزية ٢٢ فدان. المرحلة الأولى مباني G+3 وG+6 بكثافة منخفضة." },
+  { q: "متى التسليم في Park Sight الكازار؟", a: "تسليم خلال ٤ سنوات بمتوسط سعر للمتر أقل من ٥٠,٠٠٠ جنيه. بارك سايت الكازار هو أول مشروع للكازار في قلب العاصمة الإدارية." },
 ];
 
-const NAV = [["#about","عن المشروع"],["#units","الوحدات"],["#payment","السداد"],["#gallery","المعرض"],["#amenities","المرافق"],["#location","الموقع"],["#contact","سجل الآن"]];
+const NAV = [["#about","عن المشروع"],["#units","الوحدات"],["#payment","السداد"],["#gallery","المعرض"],["#amenities","المرافق"],["#contact","احجز الآن"]];
 
 const PhIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>;
 const ChvIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9l6 6 6-6"/></svg>;
@@ -98,17 +101,24 @@ export default function Home() {
   const popupRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
+    // Scroll animations
     const obs = new IntersectionObserver(
       (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add("vis")),
       { threshold: 0.1 }
     );
     document.querySelectorAll(".fin").forEach(el => obs.observe(el));
+
+    // Header scroll
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", onScroll, { passive: true });
-    try { if (!localStorage.getItem("cn_ck")) setShowCookie(true); } catch { setShowCookie(true); }
+
+    // Cookie
+    try { if (!localStorage.getItem("ps_ck")) setShowCookie(true); } catch { setShowCookie(true); }
+
     return () => { obs.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, []);
 
+  // Popup trigger
   useEffect(() => {
     if (popupShown.current) return;
     const onScroll = () => {
@@ -162,7 +172,8 @@ export default function Home() {
       <header className={`hd ${scrolled ? "scr" : ""}`}>
         <div className="hd-in">
           <a className="hd-logo" href="#hero">
-            <div><div className="hd-logo-t">C NORTH</div><div className="hd-logo-s">Il Cazar · الكازار</div></div>
+            <img src={IMGS.logo} alt="الكازار Park Sight" />
+            <div><div className="hd-logo-t">PARK SIGHT</div><div className="hd-logo-s">Il Cazar · الكازار</div></div>
           </a>
           <nav className="hd-nav">
             {NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
@@ -188,28 +199,28 @@ export default function Home() {
       {/* ── HERO ── */}
       <section className="hero" id="hero">
         <div className="hero-bg">
-          <img src={HERO_IMG} alt="سي نورث رأس الحكمة الساحل الشمالي — C North Il Cazar Ras El Hekma" />
+          <img src={IMGS.hero} alt="بارك سايت الكازار العاصمة الإدارية — Park Sight Ilcazar New Capital" />
           <div className="hero-ov" />
         </div>
         <div className="hero-ct">
-          <span className="hero-tag">🏖️ إطلاق C North — رأس الحكمة · الكازار</span>
+          <span className="hero-tag">🌿 إطلاق بارك سايت — Park Sight · الكازار · R4</span>
           <h1 className="hero-h">
-            C North <em>رأس الحكمة</em>
-            <br />سي نورث <em>الكازار</em>
+            بارك سايت <em>العاصمة</em>
+            <br />Park Sight <em>Il Cazar</em>
           </h1>
           <p className="hero-p">
-            C North من الكازار — تجربة شاطئية بوتيك في قلب رأس الحكمة بالساحل الشمالي.
-            ١١٤ فدان، ٨٠٪ إطلالة بحر، لاجونز ١٨ فدان، وتصميم MIMAR العالمي.
+            بارك سايت الكازار — أول مشروع سكني من الكازار في قلب الحي R4 بالعاصمة الإدارية الجديدة.
+            ١٤٠ فدان بإطلالة مباشرة على النهر الأخضر، ٤٠+ فدان خضرة، وتصميمات MIMAR Architects.
           </p>
-          <p className="hero-kw">C North · سي نورث · C North رأس الحكمة · الكازار · Il Cazar Ras El Hekma · North Coast</p>
+          <p className="hero-kw">بارك سايت العاصمة · بارك سايت الكازار · Park Sight · Ilcazar New Capital</p>
           <div className="hero-stats">
-            <div className="hero-stat"><div className="hero-stat-v">١١٤ فدان</div><div className="hero-stat-l">مساحة المشروع</div></div>
-            <div className="hero-stat"><div className="hero-stat-v">٢.٥٪ مقدم</div><div className="hero-stat-l">أقل مقدم</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">١٤٠ فدان</div><div className="hero-stat-l">مساحة المشروع</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">١٠٪ مقدم</div><div className="hero-stat-l">سداد مرن</div></div>
             <div className="hero-stat"><div className="hero-stat-v">١٠ سنوات</div><div className="hero-stat-l">تقسيط مريح</div></div>
-            <div className="hero-stat"><div className="hero-stat-v">٨٠٪</div><div className="hero-stat-l">إطلالة بحر</div></div>
+            <div className="hero-stat"><div className="hero-stat-v">٤ سنوات</div><div className="hero-stat-l">موعد التسليم</div></div>
           </div>
           <div className="hero-btns">
-            <a className="b-orange" href="#contact">سجل اهتمامك الآن</a>
+            <a className="b-gold" href="#contact">سجل اهتمامك الآن</a>
             <a className="b-wa" href={WA_URL} target="_blank" rel="noopener" onClick={() => trackWA("hero")}>💬 واتساب</a>
             <a className="b-ghost" href="#units">استكشف الوحدات</a>
           </div>
@@ -219,36 +230,36 @@ export default function Home() {
       {/* ── TRUST BAR ── */}
       <div className="trust-band">
         <div className="trust-in">
-          <div className="trust-item"><strong>١١٤</strong> فدان</div>
-          <div className="trust-item"><strong>١٤٪</strong> نسبة بناء فقط</div>
-          <div className="trust-item"><strong>١٨</strong> فدان لاجونز</div>
-          <div className="trust-item"><strong>٤٠٠</strong> متر شاطئ</div>
-          <div className="trust-item"><strong>٨٠٪</strong> إطلالة بحر</div>
-          <div className="trust-item"><strong>KM 188</strong> رأس الحكمة</div>
+          <div className="trust-item"><strong>١٤٠</strong> فدان</div>
+          <div className="trust-item"><strong>٢٢</strong> فدان حديقة مركزية</div>
+          <div className="trust-item"><strong>٤٠+</strong> فدان خضرة</div>
+          <div className="trust-item"><strong>١٠٪</strong> مقدم</div>
+          <div className="trust-item"><strong>٤</strong> سنوات تسليم</div>
+          <div className="trust-item"><strong>R4</strong> الحي السكني</div>
         </div>
       </div>
 
       {/* ── ABOUT ── */}
       <section className="sec about" id="about"><div className="sec-in">
         <div className="fin" style={{ textAlign: "center" }}>
-          <span className="sec-tag">C North الكازار · Boutique Beachfront</span>
-          <h2 className="sec-h" style={{ textAlign: "center" }}>تجربة شاطئية بوتيك في <em>C North</em></h2>
+          <span className="sec-tag">بارك سايت الكازار · Park Sight Ilcazar</span>
+          <h2 className="sec-h" style={{ textAlign: "center" }}>حياة تتنفس طبيعة في <em>بارك سايت</em></h2>
           <p className="sec-p c">
-            سي نورث C North من الكازار Il Cazar — مجتمع شاطئي فريد في رأس الحكمة بالساحل الشمالي.
-            ١١٤ فدان بنسبة بناء ١٤٪ فقط، ١٣٠٠ وحدة، ٦٠٪ فيلات، و٨٠٪ إطلالة بحر مباشرة.
-            تخطيط عمراني بتوقيع MIMAR Architects الدولية.
+            بارك سايت العاصمة الإدارية من الكازار — Park Sight New Capital by Ilcazar — وجهة سكنية فريدة
+            في الحي R4 بإطلالة مباشرة على النهر الأخضر. بارك سايت الكازار يجمع التخطيط العمراني الذكي
+            مع جمال الطبيعة في ١٤٠ فدان متكاملة.
           </p>
         </div>
         <div className="about-grid fin">
           <div className="about-img">
-            <img src={PROMENADE_IMG} alt="شاطئ سي نورث رأس الحكمة — C North Beach" />
+            <img src={IMGS.masterplan} alt="ماستر بلان بارك سايت الكازار — Park Sight Ilcazar Master Plan" />
           </div>
           <div className="about-pts">
             {[
-              { i: "🏖️", t: "شاطئ ٤٠٠ متر وبروميناد ٧٠٠ متر", d: "واجهة بحرية واسعة مع ممشى شاطئي في C North رأس الحكمة" },
-              { i: "🌊", t: "١٨ فدان لاجونز + Infinity Lagoon", d: "بحيرات صناعية وأيلاند لاجونز محاطة بالوحدات في سي نورث" },
-              { i: "🏨", t: "فندق بوتيك + Beach Clubhouse", d: "C North يضم فندق بوتيك وكلوب هاوس شاطئي وكبائن على البحر" },
-              { i: "📐", t: "تخطيط MIMAR العالمي", d: "سي نورث مصمم بتوقيع MIMAR Architecture — خبرة دولية منذ ١٩٩٧" },
+              { i: "🌿", t: "٤٠+ فدان مساحات خضراء", d: "حديقة مركزية ٢٢ فدان ومسارات مظللة للركض والدراجات في بارك سايت" },
+              { i: "🔒", t: "٥ مناطق سكنية ببوابات مزدوجة", d: "خصوصية وأمان تام — ٤ شقق فقط بالدور في بارك سايت الكازار" },
+              { i: "🅿️", t: "مواقف تحت الأرض بالكامل", d: "Park Sight توفر مواقف أرضية تغطي مساحة المشروع بالكامل" },
+              { i: "🏛️", t: "تصميم MIMAR Architects", d: "بارك سايت العاصمة — تصميمات معمارية راقية على مستوى عالمي" },
             ].map((x, i) => (
               <div key={i} className="about-pt">
                 <div className="about-pt-i">{x.i}</div>
@@ -259,10 +270,9 @@ export default function Home() {
         </div>
         <div className="about-stats fin">
           {[
-            { v: "114", u: "فدان", l: "مساحة C North" },
-            { v: "1,300", u: "وحدة", l: "إجمالي الوحدات" },
-            { v: "14%", u: "فقط", l: "نسبة البناء" },
-            { v: "1,100", u: "متر", l: "عمق المشروع" },
+            { v: "140", u: "فدان", l: "مساحة بارك سايت الكازار" },
+            { v: "22", u: "فدان", l: "الحديقة المركزية" },
+            { v: "<50K", u: "جنيه/م²", l: "متوسط السعر" },
           ].map((s, i) => (
             <div key={i} className="about-stat">
               <div className="about-stat-v">{s.v}<span> {s.u}</span></div>
@@ -274,10 +284,10 @@ export default function Home() {
 
       {/* ── MID CTA ── */}
       <div className="midcta">
-        <h3>احجز وحدتك في C North — سي نورث رأس الحكمة</h3>
-        <p>مقدم ٢.٥٪ فقط — تقسيط حتى ١٠ سنوات — ٨٠٪ إطلالة بحر</p>
+        <h3>احجز وحدتك في بارك سايت — Park Sight الكازار</h3>
+        <p>مقدم ١٠٪ فقط — تقسيط حتى ١٠ سنوات — تسليم ٤ سنوات</p>
         <div className="midcta-btns">
-          <a className="b-orange" href="#contact">سجل اهتمامك الآن</a>
+          <a className="b-gold" href="#contact">سجل اهتمامك الآن</a>
           <a className="b-wa" href={WA_URL} target="_blank" rel="noopener" onClick={() => trackWA("midcta")}>💬 واتساب</a>
           <a className="b-ghost" href={`tel:${PHONE_INTL}`} onClick={() => trackCall("midcta")}><PhIcon /> اتصل بنا</a>
         </div>
@@ -285,17 +295,18 @@ export default function Home() {
 
       {/* ── UNITS ── */}
       <section className="sec units" id="units"><div className="sec-in fin" style={{ textAlign: "center" }}>
-        <span className="sec-tag">وحدات C North · Unit Types</span>
+        <span className="sec-tag">وحدات بارك سايت · Park Sight Units</span>
         <h2 className="sec-h" style={{ textAlign: "center" }}>
-          وحدات متنوعة في <em>سي نورث الكازار</em>
+          تصميمات عصرية في <em>بارك سايت الكازار</em>
         </h2>
         <p className="sec-p c">
-          فيلات مستقلة وتاون هاوس وQ Villa ولاجون هومز — ٦٠٪ فيلات و٨٠٪ إطلالة بحر في C North رأس الحكمة
+          شقق وتاون هاوس وبنتهاوس بإطلالات خضراء ساحرة في Park Sight Ilcazar العاصمة الإدارية
         </p>
+        {/* Filters */}
         <div style={{ display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap", margin: "20px 0" }}>
-          {([["all","الكل"],["villa","فيلا مستقلة"],["townhouse","تاون هاوس"],["qvilla","كيو فيلا"],["lagoon","لاجون هومز"]] as [UT,string][]).map(([k,l]) => (
+          {([["all","الكل"],["apt","شقق"],["penthouse","بنتهاوس"],["townhouse","تاون هاوس"]] as [UT,string][]).map(([k,l]) => (
             <button key={k} onClick={() => setUFilter(k)}
-              style={{ padding: "7px 18px", borderRadius: "50px", border: `2px solid ${uFilter===k?"var(--color-teal)":"rgba(14,138,138,.1)"}`, background: uFilter===k?"var(--color-teal)":"transparent", color: uFilter===k?"#fff":"var(--color-dark)", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "var(--font-body)", transition: ".2s" }}>
+              style={{ padding: "7px 18px", borderRadius: "50px", border: `2px solid ${uFilter===k?"var(--color-forest)":"rgba(27,77,53,.1)"}`, background: uFilter===k?"var(--color-forest)":"transparent", color: uFilter===k?"#fff":"var(--color-dark)", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "var(--font-body)", transition: ".2s" }}>
               {l}
             </button>
           ))}
@@ -303,13 +314,13 @@ export default function Home() {
         <div className="u-grid">
           {filtered.map((u, i) => (
             <div key={i} className="u-card">
-              <div className="u-img"><img src={u.img} alt={`${u.name} — C North الكازار`} /></div>
+              <div className="u-img"><img src={u.img} alt={`${u.name} — بارك سايت الكازار Park Sight`} /></div>
               <div className="u-body">
-                <span className="u-type">{u.typeLabel} · C North</span>
+                <span className="u-type">{u.typeLabel} · Park Sight</span>
                 <div className="u-name">{u.name}</div>
-                <div style={{ fontSize: 10, color: "var(--color-muted)", marginBottom: 3 }}>يبدأ من (١٠ سنوات)</div>
+                <div style={{ fontSize: 10, color: "var(--color-muted)", marginBottom: 3 }}>يبدأ من</div>
                 <div className="u-price">{u.price}</div>
-                <div style={{ fontSize: 10, color: "var(--color-teal)", marginBottom: 8 }}>📐 {u.area}</div>
+                <div style={{ fontSize: 10, color: "var(--color-forest)", marginBottom: 8 }}>📐 {u.area}</div>
                 <div className="u-specs">
                   {u.specs.map((s, j) => <span key={j} className="u-spec">{s}</span>)}
                 </div>
@@ -321,64 +332,38 @@ export default function Home() {
           ))}
         </div>
         <p className="u-note">
-          أسعار C North الكازار — سي نورث رأس الحكمة استرشادية وقابلة للتغيير. تواصل معنا للحصول على آخر الأسعار والتوافر.
+          أسعار بارك سايت الكازار — Park Sight Ilcazar استرشادية وقابلة للتغيير. تواصل معنا للحصول على آخر الأسعار.
         </p>
       </div></section>
 
-      {/* ── PAYMENT + PRICE TABLE ── */}
+      {/* ── PAYMENT ── */}
       <section className="sec pay" id="payment"><div className="sec-in fin" style={{ textAlign: "center" }}>
         <span className="sec-tag">خطة السداد · Payment Plan</span>
-        <h2 className="sec-h" style={{ textAlign: "center" }}>أسعار وسداد <em>C North</em></h2>
-
-        {/* Price Table */}
-        <table className="ptable">
-          <thead>
-            <tr>
-              <th>النوع</th>
-              <th>المساحة</th>
-              <th>الغرف</th>
-              <th>٦ سنوات</th>
-              <th>٨ سنوات</th>
-              <th>١٠ سنوات</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td className="pt-type">Standalone Villa D</td><td>١٨٠ م²</td><td>٤ غرف</td><td>٢٣.٥ مليون</td><td>٢٥.٧٥ مليون</td><td className="pt-price">٢٨ مليون</td></tr>
-            <tr><td className="pt-type">Town House</td><td>١٦٠ م²</td><td>٣ غرف</td><td>١٨.٥ مليون</td><td>٢٠ مليون</td><td className="pt-price">٢٢ مليون</td></tr>
-            <tr><td className="pt-type">Q Villa</td><td>١٥٥ م²</td><td>٣ غرف</td><td>١٥ مليون</td><td>١٦.٥ مليون</td><td className="pt-price">١٨ مليون</td></tr>
-            <tr><td className="pt-type">Lagoon Homes 3BR</td><td>١٢٠ م²</td><td>٣ غرف</td><td>٨.٨ مليون</td><td>٩.٦ مليون</td><td className="pt-price">١٠.٥ مليون</td></tr>
-            <tr><td className="pt-type">Lagoon Homes 2BR</td><td>٩٥ م²</td><td>غرفتين</td><td>٧.٢ مليون</td><td>٧.٨ مليون</td><td className="pt-price">٨.٥ مليون</td></tr>
-          </tbody>
-        </table>
-
-        <div className="pay-grid" style={{ textAlign: "right", marginTop: 28 }}>
+        <h2 className="sec-h" style={{ textAlign: "center" }}>سداد مرن في <em>بارك سايت</em></h2>
+        <div className="pay-grid" style={{ textAlign: "right" }}>
           <div className="pay-c">
             <h3>نظام التقسيط</h3>
             <ul className="pay-list">
-              <li>مقدم ٢.٥٪ فقط</li>
+              <li>١٠٪ مقدم مرن</li>
               <li>تقسيط مريح حتى ١٠ سنوات</li>
-              <li>قسط شهري الشاليهات: ٤٢,٥٠٠ جنيه</li>
-              <li>قسط شهري الفيلات: ٩٠,٠٠٠ جنيه</li>
-              <li>حافز وكيل المبيعات: ١٪</li>
+              <li>تسليم خلال ٤ سنوات</li>
+              <li>متوسط سعر المتر أقل من ٥٠,٠٠٠ جنيه</li>
+              <li>مباني G+3 وG+6 منخفضة الكثافة</li>
             </ul>
             <div style={{ marginTop: 16 }}>
-              <a className="b-teal" href={WA_URL} target="_blank" rel="noopener"
+              <a className="b-green" href={WA_URL} target="_blank" rel="noopener"
                 style={{ width: "100%", justifyContent: "center" }} onClick={() => trackWA("payment")}>
                 اطلب تفاصيل السداد
               </a>
             </div>
           </div>
           <div className="pay-c">
-            <h3>جدية الحجز EOI — شيكات غير مسحوبة</h3>
-            {[
-              ["Lagoon Homes (شاليهات)","100,000 جنيه"],
-              ["Q Villa & Town House","150,000 جنيه"],
-              ["Standalone Villa","200,000 جنيه"],
-            ].map(([t,v],i) => (
+            <h3>جدية الحجز EOI</h3>
+            {[["شقق (غرفتين و٣ غرف)","50,000 جنيه"],["تاون هاوس","100,000 جنيه"],["بنتهاوس","حسب الوحدة"]].map(([t,v],i) => (
               <div key={i} className="eoi-r"><span className="eoi-t">{t}</span><span className="eoi-v">{v}</span></div>
             ))}
             <p style={{ fontSize: 11, color: "var(--color-muted)", marginTop: 14, lineHeight: 1.6 }}>
-              شيكات EOI غير مسحوبة — C North الكازار رأس الحكمة
+              جميع مبالغ EOI مستردة بالكامل — بارك سايت الكازار Park Sight Ilcazar
             </p>
           </div>
         </div>
@@ -386,52 +371,52 @@ export default function Home() {
 
       {/* ── GALLERY ── */}
       <section className="sec gal" id="gallery"><div className="sec-in fin" style={{ textAlign: "center" }}>
-        <span className="sec-tag">معرض C North · Gallery</span>
+        <span className="sec-tag">معرض بارك سايت · Park Sight Gallery</span>
         <h2 className="sec-h" style={{ textAlign: "center" }}>
-          <em>سي نورث</em> — Boutique Beachfront Living
+          <em>بارك سايت</em> — بانوراما ساحرة على الخضرة
         </h2>
         <div className="gal-grid">
           <div className="gal-it big">
-            <img src={HERO_IMG} alt="C North رأس الحكمة — المنظر الرئيسي" />
-            <div className="gal-cap">C North — إطلالة بحرية ساحرة</div>
+            <img src={IMGS.hero} alt="بارك سايت العاصمة الإدارية من الكازار — Park Sight Main View" />
+            <div className="gal-cap">بارك سايت الكازار — الإطلالة الرئيسية</div>
           </div>
           <div className="gal-it">
-            <img src={MASTERPLAN_IMG} alt="ماستر بلان سي نورث — C North Master Plan" />
-            <div className="gal-cap">ماستر بلان C North</div>
+            <img src={IMGS.masterplan} alt="ماستر بلان بارك سايت — Park Sight Master Plan" />
+            <div className="gal-cap">ماستر بلان Park Sight</div>
           </div>
           <div className="gal-it">
-            <img src={PROMENADE_IMG} alt="بروميناد سي نورث الشاطئي" />
-            <div className="gal-cap">البروميناد الشاطئي</div>
+            <img src={IMGS.waterfront} alt="النهر الأخضر بارك سايت Ilcazar" />
+            <div className="gal-cap">إطلالة النهر الأخضر</div>
           </div>
           <div className="gal-it">
-            <img src={VILLA_IMG} alt="فيلا مستقلة سي نورث الكازار" />
-            <div className="gal-cap">Standalone Villa</div>
+            <img src={IMGS.unit2br} alt="شقق بارك سايت الكازار غرفتين" />
+            <div className="gal-cap">شقق Park Sight — غرفتين</div>
           </div>
           <div className="gal-it">
-            <img src={LAGOON_LIFE_IMG} alt="لاجون سي نورث — حياة شاطئية" />
-            <div className="gal-cap">Island Lagoons</div>
+            <img src={IMGS.penthouse} alt="بنتهاوس بارك سايت Park Sight Penthouse" />
+            <div className="gal-cap">بنتهاوس بارك سايت</div>
           </div>
           <div className="gal-it">
-            <img src={TOWN_IMG} alt="تاون هاوس سي نورث C North" />
-            <div className="gal-cap">Town House</div>
+            <img src={IMGS.townhouse} alt="تاون هاوس بارك سايت Ilcazar Townhouse" />
+            <div className="gal-cap">تاون هاوس Park Sight</div>
           </div>
         </div>
       </div></section>
 
       {/* ── AMENITIES ── */}
       <section className="am" id="amenities"><div className="am-in fin" style={{ textAlign: "center" }}>
-        <span className="sec-tag" style={{ color: "var(--color-orange)" }}>مرافق C North · Amenities</span>
+        <span className="sec-tag" style={{ color: "var(--color-gold)" }}>مرافق بارك سايت · Amenities</span>
         <h2 className="sec-h" style={{ color: "#fff", textAlign: "center" }}>
-          مرافق <em style={{ color: "var(--color-orange)" }}>سي نورث الكازار</em>
+          مرافق <em style={{ color: "var(--color-gold)" }}>بارك سايت الكازار</em>
         </h2>
         <div className="am-grid">
           {[
-            { i: "🌊", n: "Island Lagoons" }, { i: "♾️", n: "Infinity Lagoon" },
-            { i: "🏖️", n: "Beach Cabanas" }, { i: "🏨", n: "Boutique Hotel" },
-            { i: "🚶", n: "Beach Promenade ٧٠٠م" }, { i: "🎪", n: "Beach Clubhouse" },
-            { i: "💪", n: "Sports & Wellness Zone" }, { i: "🛍️", n: "Commercial Zone" },
-            { i: "🏊", n: "حمامات سباحة متعددة" }, { i: "🚪", n: "بوابتان رئيسيتان" },
-            { i: "📐", n: "تصميم MIMAR" }, { i: "🌴", n: "١٤٪ نسبة بناء فقط" },
+            { i: "🌳", n: "٤٠+ فدان خضرة" }, { i: "🌸", n: "حديقة مركزية ٢٢ فدان" },
+            { i: "🏊", n: "كلوب هاوس" }, { i: "🏟️", n: "أرينا خارجية" },
+            { i: "🚴", n: "مسارات الدراجات" }, { i: "🏃", n: "مسارات الركض" },
+            { i: "🅿️", n: "مواقف أرضية" }, { i: "🔒", n: "بوابات مزدوجة" },
+            { i: "🌊", n: "إطلالة النهر الأخضر" }, { i: "🏙️", n: "حي R4" },
+            { i: "📐", n: "تصميم MIMAR" }, { i: "⚡", n: "بنية تحتية ذكية" },
           ].map((x, i) => (
             <div key={i} className="am-c"><div className="am-c-i">{x.i}</div><div className="am-c-n">{x.n}</div></div>
           ))}
@@ -440,20 +425,20 @@ export default function Home() {
 
       {/* ── LOCATION ── */}
       <section className="sec loc" id="location"><div className="sec-in fin" style={{ textAlign: "center" }}>
-        <span className="sec-tag">موقع C North · Location</span>
+        <span className="sec-tag">موقع بارك سايت · Location</span>
         <h2 className="sec-h" style={{ textAlign: "center" }}>
-          موقع <em>سي نورث</em> في رأس الحكمة
+          موقع <em>بارك سايت الكازار</em> في العاصمة
         </h2>
         <div className="loc-grid" style={{ textAlign: "right" }}>
           <div className="loc-img">
-            <img src={LOCATION_IMG} alt="موقع C North رأس الحكمة الساحل الشمالي — C North Location Map" />
+            <img src={IMGS.masterplan} alt="موقع بارك سايت العاصمة الإدارية على الخريطة — Park Sight Location" />
           </div>
           <div className="loc-facts">
             {[
-              { t: "KM 188 — رأس الحكمة", d: "على طريق إسكندرية — مرسى مطروح، في أرقى منطقة بالساحل الشمالي" },
-              { t: "بجوار أكبر المشاريع", d: "بجوار Soul Emaar وLVLS Mountain View وKatameya Coast وSafia Il Cazar" },
-              { t: "الكازار — Il Cazar", d: "C North هو أحدث مشاريع الكازار في رأس الحكمة بالساحل الشمالي" },
-              { t: "Boutique Beachfront Experience", d: "تجربة شاطئية فريدة تجمع الاسترخاء والفخامة بتصميم متوسطي" },
+              { t: "الحي السكني R4", d: "قلب العاصمة الإدارية الجديدة — موقع استراتيجي متميز" },
+              { t: "إطلالة النهر الأخضر", d: "بارك سايت الكازار بإطلالة مباشرة على النهر الأخضر" },
+              { t: "الكازار — Il Cazar", d: "Park Sight هو أول مشروع للكازار في العاصمة الإدارية" },
+              { t: "تسليم ٤ سنوات", d: "مباني G+3 وG+6 — ٤ شقق فقط بالدور لأقصى خصوصية" },
             ].map((x, i) => (
               <div key={i} className="loc-f"><h4>{x.t}</h4><p>{x.d}</p></div>
             ))}
@@ -464,7 +449,7 @@ export default function Home() {
       {/* ── FAQ ── */}
       <section className="sec faq"><div className="sec-in fin" style={{ textAlign: "center" }}>
         <h2 className="sec-h" style={{ textAlign: "center" }}>
-          أسئلة عن <em>C North</em> — سي نورث FAQ
+          أسئلة عن <em>بارك سايت</em> — Park Sight FAQ
         </h2>
         <div className="faq-list">
           {FAQS.map((x, i) => (
@@ -481,35 +466,35 @@ export default function Home() {
       {/* ── CONTACT ── */}
       <section className="ct" id="contact"><div className="sec-in fin">
         <div style={{ textAlign: "center" }}>
-          <span className="sec-tag" style={{ color: "var(--color-orange)" }}>سجل اهتمامك · Register</span>
+          <span className="sec-tag" style={{ color: "var(--color-gold)" }}>سجل اهتمامك · Register</span>
           <h2 className="sec-h" style={{ color: "#fff", textAlign: "center" }}>
-            احجز في <em style={{ color: "var(--color-orange)" }}>C North الكازار</em>
+            احجز في <em style={{ color: "var(--color-gold)" }}>بارك سايت الكازار</em>
           </h2>
         </div>
         <div className="ct-wrap">
           <div className="ct-left">
             <p>
-              سجّل اهتمامك في C North رأس الحكمة من الكازار — سي نورث —
-              وفريق المبيعات هيتواصل معك لتفاصيل الأسعار والوحدات المتاحة في رأس الحكمة.
+              سجّل اهتمامك في بارك سايت العاصمة الإدارية من الكازار — Park Sight Ilcazar —
+              وفريق المبيعات هيتواصل معك لتفاصيل الأسعار والوحدات المتاحة في الحي R4.
             </p>
             <div className="ct-info">
               <a className="ct-row" href={`tel:${PHONE_INTL}`} onClick={() => trackCall("contact_section")}>
                 <PhIcon /> <span>{PHONE_DISPLAY}</span> <span style={{ marginRight: "auto", fontSize: 10, color: "rgba(255,255,255,.4)" }}>اتصل مباشرة</span>
               </a>
               <a className="ct-row" href={WA_URL} target="_blank" rel="noopener" onClick={() => trackWA("contact_section")}>
-                <span>💬</span> <span>واتساب — C North</span> <span style={{ marginRight: "auto", fontSize: 10, color: "rgba(255,255,255,.4)" }}>رد سريع</span>
+                <span>💬</span> <span>واتساب — Park Sight</span> <span style={{ marginRight: "auto", fontSize: 10, color: "rgba(255,255,255,.4)" }}>رد سريع</span>
               </a>
               <div className="ct-row" style={{ cursor: "default" }}>
-                <span>📍</span> <span style={{ fontSize: 11 }}>KM 188، رأس الحكمة، الساحل الشمالي</span>
+                <span>📍</span> <span style={{ fontSize: 11 }}>الحي R4، العاصمة الإدارية الجديدة</span>
               </div>
             </div>
           </div>
           <div className="ct-form">
-            <div className="cf-title">سجل في C North — سي نورث الكازار</div>
+            <div className="cf-title">سجل في بارك سايت — Park Sight الكازار</div>
             <form ref={formRef} onSubmit={(e: FormEvent) => { e.preventDefault(); submitForm(formRef, setFormStatus, "main_form"); }} style={{ textAlign: "right" }}>
               <input type="hidden" name="access_key" value={WEB3_KEY} />
-              <input type="hidden" name="subject" value="Lead — C North الكازار Ras El Hekma" />
-              <input type="hidden" name="from_name" value="C North Landing" />
+              <input type="hidden" name="subject" value="Lead — بارك سايت الكازار Park Sight Ilcazar" />
+              <input type="hidden" name="from_name" value="Park Sight Landing" />
               <input type="checkbox" name="botcheck" style={{ display: "none" }} />
               <div className="cf-row">
                 <div className="cf-f"><label>الاسم الكامل *</label><input name="name" placeholder="أدخل اسمك" required /></div>
@@ -520,33 +505,32 @@ export default function Home() {
                 <div className="cf-f"><label>نوع الوحدة</label>
                   <select name="unit_type">
                     <option value="غير محدد">اختر نوع الوحدة</option>
-                    <option value="Lagoon Homes 2BR">Lagoon Homes — غرفتين</option>
-                    <option value="Lagoon Homes 3BR">Lagoon Homes — ٣ غرف</option>
-                    <option value="Q Villa">Q Villa</option>
-                    <option value="Town House">Town House</option>
-                    <option value="Standalone Villa">Standalone Villa</option>
+                    <option value="شقة غرفتين">شقة — غرفتين نوم</option>
+                    <option value="شقة 3 غرف">شقة — 3 غرف نوم</option>
+                    <option value="بنتهاوس">بنتهاوس</option>
+                    <option value="تاون هاوس">تاون هاوس</option>
                   </select>
                 </div>
               </div>
               {formStatus === "sent" ? (
                 <div style={{ textAlign: "center", padding: "18px 0" }}>
                   <div style={{ fontSize: 40, marginBottom: 8 }}>✓</div>
-                  <p style={{ color: "var(--color-orange)", fontSize: 16, fontWeight: 700 }}>تم الاستلام — جاري التحويل...</p>
+                  <p style={{ color: "var(--color-gold)", fontSize: 16, fontWeight: 700 }}>تم الاستلام — جاري التحويل...</p>
                 </div>
               ) : (
                 <button type="submit" className="cf-sub" disabled={formStatus === "sending"}>
-                  {formStatus === "sending" ? "جاري الإرسال..." : "إرسال — سجل في C North"}
+                  {formStatus === "sending" ? "جاري الإرسال..." : "إرسال — سجل في بارك سايت"}
                 </button>
               )}
               {formStatus === "error" && (
                 <p style={{ color: "#ef4444", fontSize: 11, textAlign: "center", marginTop: 8 }}>
-                  حدث خطأ — <a href={WA_URL} target="_blank" rel="noopener" style={{ color: "var(--color-orange)" }}>واتساب</a>
+                  حدث خطأ — <a href={WA_URL} target="_blank" rel="noopener" style={{ color: "var(--color-gold)" }}>واتساب</a>
                 </p>
               )}
               <p className="cf-prv">
                 بإرسال النموذج توافق على{" "}
                 <button onClick={() => setShowPrivacy(true)} type="button"
-                  style={{ background: "none", border: "none", color: "var(--color-orange)", textDecoration: "underline", cursor: "pointer", fontSize: 9, fontFamily: "var(--font-body)" }}>
+                  style={{ background: "none", border: "none", color: "var(--color-gold)", textDecoration: "underline", cursor: "pointer", fontSize: 9, fontFamily: "var(--font-body)" }}>
                   سياسة الخصوصية
                 </button>
               </p>
@@ -559,20 +543,16 @@ export default function Home() {
       <footer className="ft"><div className="sec-in">
         <div className="ft-in">
           <div className="ft-brand">
-            <div className="ft-brand-name">C North</div>
-            <div className="ft-brand-sub">by IL CAZAR · رأس الحكمة</div>
+            <img src={IMGS.logo} alt="الكازار Il Cazar Park Sight" />
             <p>
-              سي نورث C North — مجتمع شاطئي بوتيك على ١١٤ فدان في رأس الحكمة بالساحل الشمالي.
-              أسعار استرشادية. هذا الموقع يدار بواسطة فريق مبيعات معتمد وليس الموقع الرسمي للمطور.
+              بارك سايت الكازار — Park Sight Ilcazar، مجتمع سكني على ١٤٠ فدان في الحي R4 بالعاصمة الإدارية الجديدة.
+              بارك سايت العاصمة — أسعار استرشادية.
             </p>
           </div>
           <div>
             <div className="ft-h">روابط سريعة</div>
             <div className="ft-links">
               {NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
-              <a href="/about">عن الموقع</a>
-              <a href="/privacy">سياسة الخصوصية</a>
-              <a href="/disclaimer">إخلاء مسؤولية</a>
             </div>
           </div>
           <div>
@@ -580,16 +560,15 @@ export default function Home() {
             <div className="ft-links">
               <a href={`tel:${PHONE_INTL}`} onClick={() => trackCall("footer")}>📞 {PHONE_DISPLAY}</a>
               <a href={WA_URL} target="_blank" rel="noopener" onClick={() => trackWA("footer")}>💬 واتساب</a>
-              <span style={{ color: "rgba(255,255,255,.35)", fontSize: 11 }}>📍 KM 188 رأس الحكمة، الساحل الشمالي</span>
+              <span style={{ color: "rgba(255,255,255,.35)", fontSize: 11 }}>📍 الحي R4، العاصمة الإدارية</span>
             </div>
           </div>
         </div>
         <div className="ft-bottom">
-          <p className="ft-cr">© 2026 C North by Il Cazar · الكازار · فريق مبيعات معتمد · جميع الأسعار استرشادية</p>
+          <p className="ft-cr">© 2026 بارك سايت — Park Sight by Il Cazar · الكازار للتطوير العقاري · جميع الأسعار استرشادية</p>
           <div className="ft-legal">
             <button onClick={() => setShowPrivacy(true)}>سياسة الخصوصية</button>
-            <a href="/about">عن الموقع</a>
-            <a href="/disclaimer">إخلاء مسؤولية</a>
+            <a href="#about">عن المشروع</a>
           </div>
         </div>
       </div></footer>
@@ -598,44 +577,43 @@ export default function Home() {
       <div className={`p-bk ${popup?"on":""}`} onClick={closePopup} />
       <div className={`p-dlg ${popup?"on":""}`} role="dialog">
         <button className="p-x" onClick={closePopup}>✕</button>
-        <span className="p-tag">🏖️ C North — سي نورث رأس الحكمة</span>
-        <h2 className="p-h">احجز وحدتك في C North الكازار</h2>
+        <span className="p-tag">🌿 بارك سايت الكازار — Park Sight</span>
+        <h2 className="p-h">احجز وحدتك في بارك سايت العاصمة</h2>
         <p className="p-desc">
-          سجّل دلوقتي في C North واحصل على أولوية اختيار الوحدة في رأس الحكمة — مقدم ٢.٥٪ فقط
+          سجّل دلوقتي في Park Sight Ilcazar واحصل على أولوية اختيار الوحدة في الحي R4 بالعاصمة الإدارية
         </p>
         <ul className="p-perks">
-          <li>أولوية اختيار الوحدة والموقع في C North</li>
-          <li>مقدم ٢.٥٪ فقط — تبدأ من ٨.٥ مليون</li>
-          <li>فريق سي نورث الكازار يرد في دقايق</li>
+          <li>أولوية اختيار الوحدة والموقع في بارك سايت</li>
+          <li>١٠٪ مقدم فقط — تبدأ من ٤.٢ مليون</li>
+          <li>فريق بارك سايت الكازار يرد في دقايق</li>
         </ul>
         {popupStatus === "sent" ? (
           <div style={{ textAlign: "center", padding: "14px 0" }}>
             <div style={{ fontSize: 40 }}>✓</div>
-            <p style={{ color: "var(--color-orange)", fontWeight: 700, marginTop: 6 }}>تم استلام طلبك</p>
+            <p style={{ color: "var(--color-gold)", fontWeight: 700, marginTop: 6 }}>تم استلام طلبك</p>
           </div>
         ) : (
           <form className="p-form" ref={popupRef}
             onSubmit={(e: FormEvent) => { e.preventDefault(); submitForm(popupRef, setPopupStatus, "popup").then(() => setTimeout(closePopup, 2500)); }}>
             <input type="hidden" name="access_key" value={WEB3_KEY} />
-            <input type="hidden" name="subject" value="Popup — C North الكازار Ras El Hekma" />
-            <input type="hidden" name="from_name" value="C North Popup" />
+            <input type="hidden" name="subject" value="Popup — بارك سايت الكازار Park Sight" />
+            <input type="hidden" name="from_name" value="Park Sight Popup" />
             <input type="checkbox" name="botcheck" style={{ display: "none" }} />
             <div className="cf-f"><label>الاسم *</label><input name="name" placeholder="اسمك" required /></div>
             <div className="cf-f"><label>الموبايل *</label><input name="phone" type="tel" dir="ltr" placeholder="01012345678" required /></div>
             <div className="cf-f"><label>نوع الوحدة</label>
               <select name="unit_type">
                 <option value="غير محدد">اختر</option>
-                <option value="Lagoon Homes">Lagoon Homes</option>
-                <option value="Q Villa">Q Villa</option>
-                <option value="Town House">Town House</option>
-                <option value="Standalone Villa">Standalone Villa</option>
+                <option value="شقة">شقة</option>
+                <option value="بنتهاوس">بنتهاوس</option>
+                <option value="تاون هاوس">تاون هاوس</option>
               </select>
             </div>
             <button type="submit" className="p-sub" disabled={popupStatus === "sending"}>
-              {popupStatus === "sending" ? "جاري..." : "احجز في C North الآن"}
+              {popupStatus === "sending" ? "جاري..." : "احجز في بارك سايت الآن"}
             </button>
             <a className="p-wa" href={WA_URL} target="_blank" rel="noopener" onClick={() => trackWA("popup")}>
-              💬 واتساب C North الكازار
+              💬 واتساب بارك سايت الكازار
             </a>
           </form>
         )}
@@ -646,17 +624,16 @@ export default function Home() {
         <>
           <div style={{ position: "fixed", inset: 0, zIndex: 300, background: "rgba(0,0,0,.6)" }} onClick={() => setShowPrivacy(false)} />
           <div style={{ position: "fixed", zIndex: 301, top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "min(560px,92vw)", maxHeight: "85vh", overflowY: "auto", background: "#fff", borderRadius: 18, padding: "30px 26px", color: "var(--color-dark)" }}>
-            <button onClick={() => setShowPrivacy(false)} style={{ position: "absolute", top: 12, left: 12, background: "var(--color-sand)", border: "none", borderRadius: "50%", width: 30, height: 30, cursor: "pointer", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button onClick={() => setShowPrivacy(false)} style={{ position: "absolute", top: 12, left: 12, background: "var(--color-cream)", border: "none", borderRadius: "50%", width: 30, height: 30, cursor: "pointer", fontSize: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
             <h2 style={{ fontFamily: "var(--font-head)", fontSize: 22, fontWeight: 600, marginBottom: 14 }}>سياسة الخصوصية</h2>
             <div style={{ fontSize: 12, lineHeight: 1.8, color: "var(--color-muted)" }}>
-              <p style={{ marginBottom: 10 }}><strong>١. البيانات:</strong> نجمع الاسم والهاتف والإيميل فقط عند تعبئة النموذج، للتواصل بخصوص C North — سي نورث الكازار.</p>
-              <p style={{ marginBottom: 10 }}><strong>٢. الاستخدام:</strong> حصرياً لتقديم معلومات عن C North Il Cazar وترتيب التواصل مع فريق المبيعات المعتمد.</p>
+              <p style={{ marginBottom: 10 }}><strong>١. البيانات:</strong> نجمع الاسم والهاتف والإيميل فقط عند تعبئة النموذج، للتواصل بخصوص بارك سايت الكازار — Park Sight.</p>
+              <p style={{ marginBottom: 10 }}><strong>٢. الاستخدام:</strong> حصرياً لتقديم معلومات عن Park Sight Ilcazar وترتيب التواصل مع فريق المبيعات.</p>
               <p style={{ marginBottom: 10 }}><strong>٣. الحماية:</strong> اتصال مشفر HTTPS + Web3Forms. لا نبيع أو نشارك بياناتك مع أطراف ثالثة.</p>
               <p style={{ marginBottom: 10 }}><strong>٤. حقوقك:</strong> يحق لك الاطلاع على بياناتك أو تصحيحها أو حذفها في أي وقت.</p>
-              <p style={{ marginBottom: 10 }}><strong>٥. الإفصاح:</strong> هذا الموقع يدار بواسطة فريق مبيعات معتمد وليس الموقع الرسمي لشركة الكازار للتطوير العقاري.</p>
-              <p><strong>٦. تواصل:</strong> <a href={`tel:${PHONE_INTL}`} style={{ color: "var(--color-teal)" }}>{PHONE_DISPLAY}</a></p>
+              <p><strong>٥. تواصل:</strong> <a href={`tel:${PHONE_INTL}`} style={{ color: "var(--color-forest)" }}>{PHONE_DISPLAY}</a></p>
             </div>
-            <p style={{ fontSize: 9, color: "#aaa", marginTop: 14 }}>آخر تحديث: يوليو 2026 · C North — سي نورث الكازار</p>
+            <p style={{ fontSize: 9, color: "#aaa", marginTop: 14 }}>آخر تحديث: يونيو 2026 · بارك سايت — Park Sight Ilcazar</p>
           </div>
         </>
       )}
@@ -664,9 +641,9 @@ export default function Home() {
       {/* ── COOKIE ── */}
       {showCookie && (
         <div className="ck">
-          <p>نستخدم cookies لتحسين تجربتك في C North. <button onClick={() => setShowPrivacy(true)} style={{ background: "none", border: "none", color: "var(--color-orange)", textDecoration: "underline", cursor: "pointer", fontSize: 10, fontFamily: "var(--font-body)" }}>سياسة الخصوصية</button></p>
+          <p>نستخدم cookies لتحسين تجربتك في بارك سايت. <button onClick={() => setShowPrivacy(true)} style={{ background: "none", border: "none", color: "var(--color-gold)", textDecoration: "underline", cursor: "pointer", fontSize: 10, fontFamily: "var(--font-body)" }}>سياسة الخصوصية</button></p>
           <div className="ck-btns">
-            <button className="ck-ok" onClick={() => { setShowCookie(false); try { localStorage.setItem("cn_ck", "1"); } catch {} }}>موافق</button>
+            <button className="ck-ok" onClick={() => { setShowCookie(false); try { localStorage.setItem("ps_ck", "1"); } catch {} }}>موافق</button>
             <button className="ck-no" onClick={() => setShowCookie(false)}>رفض</button>
           </div>
         </div>

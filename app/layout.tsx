@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "C North رأس الحكمة — الكازار | C North Ras El Hekma by Il Cazar",
+  title: "بارك سايت العاصمة الإدارية — الكازار | Park Sight New Capital Il Cazar",
   description:
-    "سي نورث الكازار C North by Il Cazar في رأس الحكمة — الساحل الشمالي. ١١٤ فدان، ١٣٠٠ وحدة، ٦٠٪ فيلات، شاطئ ٤٠٠ متر. مقدم ٢.٥٪ وتقسيط حتى ١٠ سنوات. Lagoon Homes تبدأ من ٨.٥ مليون.",
+    "بارك سايت الكازار في العاصمة الإدارية الجديدة — Park Sight Ilcazar. ١٤٠ فدان، الحي R4، إطلالة النهر الأخضر. شقق وتاون هاوس وبنتهاوس من ٤.٢ مليون. ١٠٪ مقدم وتقسيط حتى ١٠ سنوات.",
   keywords:
-    "C North,سي نورث,C North الكازار,C North Ras El Hekma,C North Il Cazar,الكازار,رأس الحكمة,الساحل الشمالي,سي نورث رأس الحكمة,فيلات رأس الحكمة",
+    "بارك سايت,بارك سايت العاصمة,بارك سايت الكازار,Park Sight,Park Sight New Capital,Ilcazar,Il Cazar,الكازار,العاصمة الإدارية الجديدة,R4,بارك سايت الكازار للتطوير العقاري",
   openGraph: {
-    title: "C North — الكازار | سي نورث رأس الحكمة Il Cazar",
+    title: "بارك سايت — الكازار | Park Sight Ilcazar العاصمة الإدارية",
     description:
-      "C North الكازار: مجتمع شاطئي بوتيك على ١١٤ فدان في رأس الحكمة. ٨٠٪ إطلالة بحر، لاجونز ١٨ فدان، تسليم قريب.",
+      "بارك سايت الكازار: مجتمع سكني على ١٤٠ فدان في R4 العاصمة الإدارية. إطلالة النهر الأخضر، ٤٠+ فدان خضرة، تسليم ٤ سنوات.",
     locale: "ar_EG",
     type: "website",
   },
